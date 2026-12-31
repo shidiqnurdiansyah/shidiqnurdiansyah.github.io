@@ -221,7 +221,6 @@ h1{font:400 clamp(1.85rem,4.7vw,4rem)/1.2 var(--j);color:var(--a);margin:.5rem 0
 .kaki-id{padding:.85rem 1.1rem 1.05rem}.kaki-id strong{display:block;font:400 .92rem/1.45 var(--j);color:#fff}.kaki-id span{display:block;margin-top:.25rem;font-size:.86rem;color:#a9c8f5}
 .sisi.belakang-id{transform:rotateY(180deg);display:grid;place-content:center;justify-items:center;text-align:center;gap:1rem;padding:2rem 1.2rem}
 .belakang-id svg{width:11rem;height:11rem;filter:drop-shadow(0 0 1.6rem rgb(90 169 255/.55))}.belakang-id strong{font:400 .88rem/1.6 var(--j)}.belakang-id span{color:#a9c8f5;font-size:.9rem}
-.petunjuk{position:absolute;left:0;right:0;top:calc(100% + 2rem);text-align:center;font-size:.9rem;color:var(--redup)}.petunjuk.sudah{visibility:hidden}
 .label-depan{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;max-width:36rem}
 .lencana{display:flex;align-items:center;gap:.55rem;padding:.55rem .9rem;border-radius:.7rem;background:rgb(4 10 20/.7);border:1px solid var(--garis);font:.7rem/1.3 var(--j);white-space:nowrap}
 .lencana .ikon{width:1.15rem;height:1.15rem;color:var(--c,var(--a))}
@@ -394,7 +393,7 @@ footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2
       <div class="label-depan"></div>
       <div class="aksi"><a class="tombol" href="#kontak">Hubungi saya</a><a class="tombol garis" href="#proyek">Lihat proyek</a></div>
     </div>
-    <div class="potret"><p class="petunjuk">Tarik atau ketuk kartunya</p></div>
+    <div class="potret"></div>
     <div class="gantung"><canvas aria-hidden="true"></canvas><div class="kartu-id" role="button" tabindex="0" aria-label="Kartu nama, tekan untuk membalik"><div class="putar"><div class="sisi depan-id"></div><div class="sisi belakang-id"></div></div></div></div>
   </div>
   <section class="bagian" id="tentang" data-menu="Tentang"><div class="lebar"><h2>Tentang saya</h2><div class="tentang"><div id="isi-tentang"></div><div class="jendela" aria-hidden="true"><header>Terminal</header><pre></pre></div></div></div></section>
@@ -421,7 +420,7 @@ footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2
 
   /* ---------- Kartu ID dengan lanyard: tali verlet di canvas, kartu 3D di CSS ---------- */
   const lanyard = (() => {
-    const wadah = $(".gantung"), kanvas = $(".gantung canvas"), c = kanvas.getContext("2d"), kartu = $(".kartu-id"), putar = $(".putar"), tempat = $(".potret"), induk = $(".depan"), petunjuk = $(".petunjuk");
+    const wadah = $(".gantung"), kanvas = $(".gantung canvas"), c = kanvas.getContext("2d"), kartu = $(".kartu-id"), putar = $(".putar"), tempat = $(".potret"), induk = $(".depan");
     const N = 15, H = 1 / 120;
     let L = 0, T = 0, ax = 0, ruas = 0, lebar = 0, tinggi = 0, skala = 1, P = [], sisaWaktu = 0, akhir = 0, jalan = false, tampak = true;
     let pegang = null, sudut = 0, vSudut = 0, balik = 0, siap = false;
@@ -485,7 +484,7 @@ footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2
       lukis(); requestAnimationFrame(putaran);
     };
     const mulai = () => { if (jalan || !siap || !gerak) return; jalan = true; akhir = performance.now(); sisaWaktu = 0; requestAnimationFrame(putaran); };
-    const balikkan = () => { balik += 180; if (!gerak) { sudut = balik; lukis(); } else mulai(); petunjuk.classList.add("sudah"); };
+    const balikkan = () => { balik += 180; if (!gerak) { sudut = balik; lukis(); } else mulai(); };
     const titik = e => { const r = wadah.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     kartu.addEventListener("pointerdown", e => {
       if (e.button) return; const p = titik(e), q = P[N]; kartu.setPointerCapture(e.pointerId);
@@ -493,7 +492,7 @@ footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2
     });
     kartu.addEventListener("pointermove", e => {
       if (!pegang) return; const p = titik(e); pegang.x = p.x + pegang.ox; pegang.y = p.y + pegang.oy; pegang.jauh = Math.max(pegang.jauh, Math.hypot(p.x - pegang.awal.x, p.y - pegang.awal.y));
-      if (gerak) vSudut += (p.x - pegang.lx) * 1.5; pegang.lx = p.x; if (pegang.jauh > 12) petunjuk.classList.add("sudah");
+      if (gerak) vSudut += (p.x - pegang.lx) * 1.5; pegang.lx = p.x;
     });
     const lepas = e => {
       if (!pegang) return; const s = pegang; pegang = null; if (e.type === "pointerup" && s.jauh < 6 && performance.now() - s.t < 500) return balikkan();
@@ -717,7 +716,6 @@ footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2
     .from(hurufNama, { opacity: 0, yPercent: 80, rotationX: -90, filter: "blur(8px)", stagger: .03, duration: .6, ease: "back.out(1.7)" }, .25)
     .from(".intro,.aksi", { opacity: 0, y: 30, stagger: .12, duration: .6 }, .8)
     .call(() => lanyard.jatuh(), null, .15)
-    .fromTo(".petunjuk", { opacity: 0 }, { opacity: 1, duration: .6 }, 2.2)
     .from(".lencana", { opacity: 0, scale: 0, stagger: .09, duration: .5, ease: "back.out(2)" }, 1)
     .call(ketik, null, .7);
   const buka = $("#buka"), lambang = $("#buka svg"), logoMenu = $(".menu .logo svg"), q = s => $$("#buka " + s);
