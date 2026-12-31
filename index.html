@@ -20,6 +20,7 @@ const DATA = {
   peran: ["Network Security", "Implementation", "Training"],
   intro: "Saya memasang dan mengamankan jaringan enterprise, lalu melatih tim yang mengelolanya.",
   foto: "foto-sidiq.webp",   // nama file foto, taruh di folder yang sama dengan index.html
+  kartu: { judul: "My Profile", jabatan: "Project Implementator & Trainer" },   // tulisan di kartu ID
 
   // Label di bawah kalimat perkenalan
   labelFoto: [
@@ -560,7 +561,7 @@ footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2
   if (DATA.cv) $(".aksi").append(tautan("Unduh CV", DATA.cv, "tombol garis"));
   const fotoDepan = DATA.foto && gambar(DATA.foto, "Foto " + DATA.nama), lambangId = () => html('<svg viewBox="0 0 256 256" aria-hidden="true"><use href="#logo"/></svg>');
   if (fotoDepan) { fotoDepan.loading = "eager"; fotoDepan.draggable = false; fotoDepan.onerror = () => fotoDepan.replaceWith(lambangId()); }
-  $(".depan-id").append(el("div", [lambangId(), DATA.peran[0]], "kepala-id"), el("div", [fotoDepan || lambangId()], "foto-id"), el("div", [el("strong", DATA.nama), el("span", DATA.peran.slice(1).join(" & "))], "kaki-id"));
+  $(".depan-id").append(el("div", [lambangId(), DATA.kartu.judul], "kepala-id"), el("div", [fotoDepan || lambangId()], "foto-id"), el("div", [el("strong", DATA.nama), el("span", DATA.kartu.jabatan)], "kaki-id"));
   $(".belakang-id").append(lambangId(), el("strong", DATA.nama), el("span", DATA.peran.join(", ")));
   $(".label-depan").append(...DATA.labelFoto.map(k => { const l = el("div", [ikon(k.ikon), k.nama], "lencana"); l.style.setProperty("--c", k.warna); return l; }));
   const isi = (id, d) => { if (!d?.length) $(id).hidden = true; return d || []; };
