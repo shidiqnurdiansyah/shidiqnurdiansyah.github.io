@@ -20,6 +20,13 @@ const DATA = {
   peran: ["Network Security", "Implementation", "Training"],
   intro: "Saya memasang dan mengamankan jaringan enterprise, lalu melatih tim yang mengelolanya.",
   foto: "foto-sidiq.webp",   // nama file foto, taruh di folder yang sama dengan index.html
+
+  // Tiga label di sekitar foto, urut: kiri atas, kiri bawah, kanan bawah
+  labelFoto: [
+    { ikon: "gedung", nama: "Enterprise",       warna: "#35b6ff" },
+    { ikon: "server", nama: "Data Center",      warna: "#ffc93d" },
+    { ikon: "menara", nama: "Service Provider", warna: "#2fdca0" }
+  ],
   cv: "",            // contoh: "cv.pdf". Kosong = tombol tidak tampil
 
   warna: "biru",     // oranye, biru, hijau, atau ungu
@@ -204,11 +211,10 @@ h1{font:400 clamp(1.85rem,4.7vw,4rem)/1.2 var(--j);color:var(--a);margin:.5rem 0
 .muka:has(img){background:radial-gradient(circle at 54% 40%,#7cc4ff 0,#3f86f0 30%,#1d4fb8 56%,#0b2a6b 100%)}.muka:has(img)::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgb(4 14 40/.75))}
 .muka svg{width:12rem;filter:drop-shadow(0 0 1.4rem color-mix(in srgb,var(--a) 70%,transparent))}
 .muka .cap-logo{width:min(19rem,88%);fill:#dff3ff;font:700 21px "Cormorant Garamond",Georgia,serif;letter-spacing:2.6px;text-anchor:middle}
-.lencana{position:absolute;display:flex;align-items:center;gap:.6rem;padding:.65rem 1rem;border-radius:.8rem;background:rgb(4 10 20/.9);border:1px solid var(--garis);font:.74rem/1.3 var(--j);transform:translateZ(60px)}
+.lencana{position:absolute;display:flex;align-items:center;gap:.6rem;padding:.65rem 1rem;border-radius:.8rem;background:rgb(4 10 20/.9);border:1px solid var(--garis);font:.74rem/1.3 var(--j);white-space:nowrap;transform:translateZ(60px)}
 .lencana .ikon{width:1.25rem;height:1.25rem;color:var(--c,var(--a))}
-.lencana:nth-of-type(2){right:-1.2rem;bottom:2rem}.lencana:nth-of-type(3){left:-3.6rem;top:3.2rem}.lencana:nth-of-type(4){left:-1.4rem;bottom:6.5rem}
+.l0{left:-4.6rem;top:3.2rem}.l1{left:-3.6rem;bottom:6.2rem}.l2{right:.7rem;bottom:1.4rem}
 
-@media (max-width:80rem){.lencana:nth-of-type(2){right:.2rem}}
 
 /* bagian */
 .bagian{padding-block:clamp(5rem,11vw,9rem)}
@@ -335,10 +341,11 @@ footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2
   .depan,.tentang{grid-template-columns:minmax(0,1fr);gap:3.5rem}
   .potret{order:-1;justify-self:center;width:15rem}
   .lencana{font-size:.66rem;padding:.5rem .75rem}
-  .muka .cap-logo{width:74%}.lencana:nth-of-type(3){left:-2.6rem;top:-.9rem}.lencana:nth-of-type(4){left:-1.6rem;bottom:.8rem}.lencana:nth-of-type(2){bottom:.8rem}
+  .muka .cap-logo{width:74%}.l0{left:-2.6rem;top:-.9rem}.l1{left:-2.9rem;bottom:3.6rem}.l2{right:-1.4rem;bottom:-.6rem}
   .tuts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .layanan{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media (max-width:22.4rem){.potret{width:12.6rem}}
 @media (max-width:40rem){
   .tuts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .layanan,.proyek,.kontak,dialog>div{grid-template-columns:minmax(0,1fr)}
@@ -406,6 +413,8 @@ footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2
   const tautan = (isi, url, kelas) => { const a = el("a", isi, kelas); a.href = url; return a; };
   const gambar = (src, alt) => { const i = new Image(); i.src = src; i.alt = alt; i.loading = "lazy"; return i; };
   const IKON = {
+    gedung: "M5 21V4.500A1.500 1.500 0 0 1 6.500 3h7A1.500 1.500 0 0 1 15 4.500V21M15 9h3.500A1.500 1.500 0 0 1 20 10.500V21M3 21h18M8.500 7h3M8.500 11h3M8.500 15h3",
+    menara: "M12 11v10M8.500 21h7M12 11a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3M8.200 13.300a5.300 5.300 0 0 1 0-7.600M15.800 5.700a5.300 5.300 0 0 1 0 7.600M5.300 16.200a9.400 9.400 0 0 1 0-13.400M18.700 2.800a9.400 9.400 0 0 1 0 13.400",
     kode: "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", gaya: "M12 3s7 7 7 12a7 7 0 01-14 0c0-5 7-12 7-12zM9 15a3 3 0 003 3",
     fungsi: "M8 4c-3 0-3 2-3 4s0 4-2 4c2 0 2 2 2 4s0 4 3 4M16 4c3 0 3 2 3 4s0 4 2 4c-2 0-2 2-2 4s0 4-3 4M12 9v.01M12 15v.01",
     naskah: "M6 3h9l4 4v14H6zM15 3v4h4M9 12h6M9 16h4", tabel: "M4 4h16v16H4zM4 10h16M4 15h16M10 4v16",
@@ -455,7 +464,7 @@ footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2
   const fotoDepan = DATA.foto && gambar(DATA.foto, "Foto " + DATA.nama);
   if (fotoDepan) { fotoDepan.loading = "eager"; fotoDepan.onerror = () => fotoDepan.replaceWith(capLogo()); }
   $(".muka").append(fotoDepan || capLogo());
-  [DATA.keahlian[0], DATA.keahlian[1], DATA.keahlian[3]].filter(Boolean).forEach(k => { const l = el("div", [ikon(k.ikon), k.nama], "lencana"); l.style.setProperty("--c", k.warna); $(".bingkai").append(l); });
+  DATA.labelFoto.slice(0, 3).forEach((k, i) => { const l = el("div", [ikon(k.ikon), k.nama], "lencana l" + i); l.style.setProperty("--c", k.warna); $(".bingkai").append(l); });
   const isi = (id, d) => { if (!d?.length) $(id).hidden = true; return d || []; };
 
   const kata = [];
