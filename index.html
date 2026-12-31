@@ -192,10 +192,7 @@ html,main{overflow-x:clip}
 .tombol.garis{background:var(--kaca);color:#fff;border-color:rgb(255 255 255/.3)}
 .tombol.garis:hover{border-color:var(--a)}
 #progres{position:fixed;z-index:30;right:0;top:0;width:4px;height:100%;background:linear-gradient(var(--a),var(--b));transform-origin:top;transform:scaleY(0)}
-.k-titik,.k-ring{position:fixed;left:0;top:0;z-index:50;pointer-events:none;border-radius:50%;opacity:0}
-.k-titik{width:12px;height:12px;margin:-6px;background:var(--a);box-shadow:0 0 1rem var(--a)}
-.k-ring{width:46px;height:46px;margin:-23px;border:1.5px solid var(--a);transition:scale .25s}
-.k-ring.besar{scale:1.5}
+.kursor{position:fixed;inset:0;z-index:50;width:100%;height:100%;pointer-events:none}
 
 /* depan */
 .depan{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:3rem;align-items:center;padding-block:7rem 4rem}
@@ -797,16 +794,47 @@ footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2
     for (const p of paket) { g.beginPath(); g.arc(p.a.x + (p.b.x - p.a.x) * p.t, p.a.y + (p.b.y - p.a.y) * p.t, 2.2, 0, 7); g.fill(); }
   });
 
-  /* ---------- Kursor ---------- */
+  /* ---------- Kursor: cincin bercahaya, riak air, dan percikan ---------- */
   if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
-    const a = el("div", null, "k-titik"), b = el("div", null, "k-ring"); document.body.append(a, b);
-    const ax = gsap.quickTo(a, "x", { duration: .08 }), ay = gsap.quickTo(a, "y", { duration: .08 }), bx = gsap.quickTo(b, "x", { duration: .45, ease: "power3" }), by = gsap.quickTo(b, "y", { duration: .45, ease: "power3" });
-    const miring = { transformPerspective: 1000, duration: .6, ease: "power2.out", overwrite: "auto" };
+    const kv = el("canvas", null, "kursor"), c = kv.getContext("2d"); kv.setAttribute("aria-hidden", "true"); document.body.append(kv);
+    const BIRU = "96,196,255", TERANG = "190,232,255", HANGAT = "255,178,122", TAU = Math.PI * 2;
+    let W, H, riak = [], percik = [], m = { x: 0, y: 0 }, k = { x: 0, y: 0, r: 11, v: 0 }, ada = false, tunjuk = false, tekan = false, tempuh = 0, lalu = null, jalan = false, akhir = 0;
+    const ukur = () => { const s = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; kv.width = W * s; kv.height = H * s; c.setTransform(s, 0, 0, s, 0, 0); };
+    const tambah = (x, y, R, lama, kuat, tebal, tunda = 0) => { if (riak.length < 40) riak.push({ x, y, R, lama, kuat, tebal, t: -tunda }); };
+    const serpih = (x, y, n, laju, hangat) => { for (let i = 0; i < n && percik.length < 120; i++) { const a = Math.random() * TAU, v = laju * (.3 + Math.random()); percik.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: .7 + Math.random() * 1.5, t: 0, lama: .45 + Math.random() * .6, w: Math.random() < hangat ? HANGAT : TERANG }); } };
+    const cahaya = (x, y, r, w, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${w},${a})`); g.addColorStop(.45, `rgba(${w},${a * .32})`); g.addColorStop(1, `rgba(${w},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
+    const bingkai = t => {
+      const d = Math.min(.04, (t - akhir) / 1000); akhir = t; c.clearRect(0, 0, W, H); c.globalCompositeOperation = "lighter";
+      const f = 1 - Math.exp(-d * 22); k.x += (m.x - k.x) * f; k.y += (m.y - k.y) * f; k.r += ((tekan ? 7 : tunjuk ? 19 : 11) - k.r) * (1 - Math.exp(-d * 14)); k.v += ((ada ? 1 : 0) - k.v) * (1 - Math.exp(-d * 9));
+      riak = riak.filter(r => (r.t += d) < r.lama);
+      for (const r of riak) {
+        if (r.t < 0) continue; const s = r.t / r.lama, e = 1 - (1 - s) ** 3, R = 6 + r.R * e, a = r.kuat * (1 - s) ** 1.6;
+        c.lineWidth = r.tebal * 5 * (1 - s) + 2; c.strokeStyle = `rgba(${BIRU},${a * .16})`; c.beginPath(); c.arc(r.x, r.y, R, 0, TAU); c.stroke();
+        c.lineWidth = r.tebal * (1 - s * .7); c.strokeStyle = `rgba(${BIRU},${a})`; c.beginPath(); c.arc(r.x, r.y, R, 0, TAU); c.stroke();
+        c.lineWidth = .7; c.strokeStyle = `rgba(${TERANG},${a * .5})`; c.beginPath(); c.arc(r.x, r.y, R * .8, 0, TAU); c.stroke();
+      }
+      percik = percik.filter(q => (q.t += d) < q.lama);
+      for (const q of percik) { const l = Math.exp(-d * 3.2); q.vx *= l; q.vy *= l; q.x += q.vx * d; q.y += q.vy * d; const a = 1 - q.t / q.lama; c.fillStyle = `rgba(${q.w},${a * .22})`; c.beginPath(); c.arc(q.x, q.y, q.r * 3.2, 0, TAU); c.fill(); c.fillStyle = `rgba(${q.w},${a})`; c.beginPath(); c.arc(q.x, q.y, q.r * (.5 + a * .5), 0, TAU); c.fill(); }
+      if (k.v > .01) {
+        cahaya(k.x, k.y, 78 + k.r * 2, BIRU, .2 * k.v); c.lineWidth = 5; c.strokeStyle = `rgba(${BIRU},${.2 * k.v})`; c.beginPath(); c.arc(k.x, k.y, k.r, 0, TAU); c.stroke();
+        c.lineWidth = 1.6; c.strokeStyle = `rgba(${TERANG},${.95 * k.v})`; c.beginPath(); c.arc(k.x, k.y, k.r, 0, TAU); c.stroke();
+      }
+      const diam = !riak.length && !percik.length && Math.hypot(m.x - k.x, m.y - k.y) < .1 && Math.abs(k.v - (ada ? 1 : 0)) < .01 && Math.abs(k.r - (tekan ? 7 : tunjuk ? 19 : 11)) < .05;
+      if (diam) { jalan = false; return; } requestAnimationFrame(bingkai);
+    };
+    const mulai = () => { if (!jalan) { jalan = true; akhir = performance.now(); requestAnimationFrame(bingkai); } };
     addEventListener("pointermove", e => {
-      const { clientX: x, clientY: y } = e; ax(x); ay(y); bx(x); by(y); a.style.opacity = b.style.opacity = 1;
-      b.classList.toggle("besar", !!e.target.closest?.("a,button"));
-    });
-    akar.addEventListener("pointerleave", () => a.style.opacity = b.style.opacity = 0);
+      if (e.pointerType !== "mouse") return; const x = e.clientX, y = e.clientY;
+      if (!ada) { k.x = x; k.y = y; ada = true; lalu = null; }
+      if (lalu) { const j = Math.hypot(x - lalu.x, y - lalu.y); tempuh += j; if (tempuh > 64) { tempuh = 0; tambah(x, y, 38 + Math.min(34, j), 1, .55, 1.5); serpih(x, y, 2, 46, .12); } }
+      lalu = { x, y }; m.x = x; m.y = y; tunjuk = !!e.target.closest?.("a,button,.kartu-id"); mulai();
+    }, { passive: true });
+    addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse") return; const x = e.clientX, y = e.clientY; tekan = true;
+      tambah(x, y, 250, 1.5, .85, 2.6); tambah(x, y, 175, 1.3, .7, 2, .1); tambah(x, y, 105, 1.1, .6, 1.6, .2); serpih(x, y, 26, 250, .4); mulai();
+    }, { passive: true });
+    const lepas = () => { tekan = false; mulai(); }; addEventListener("pointerup", lepas); addEventListener("pointercancel", lepas);
+    akar.addEventListener("pointerleave", () => { ada = false; mulai(); }); addEventListener("resize", () => { ukur(); mulai(); }); ukur();
   }
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 })();
