@@ -20,6 +20,8 @@ const DATA = {
   peran: ["Network Security", "Implementation", "Training"],
   intro: "Saya memasang dan mengamankan jaringan enterprise, lalu melatih tim yang mengelolanya.",
   foto: "foto-sidiq.webp",   // nama file foto, taruh di folder yang sama dengan index.html
+  // Kartu ID di halaman depan
+  kartu: { nama: "Sidiq", atas: "Muhamad", bawah: "Nurdiansyah", foto: "foto-kartu.webp", besar: ["Network", "Security"], samping: "Implementation & Training", alamat: "shidiqnurdiansyah.github.io" },
 
   // Label di bawah kalimat perkenalan
   labelFoto: [
@@ -173,6 +175,8 @@ html,main{overflow-x:clip}
 @keyframes aman{to{visibility:hidden}}
 #buka svg{position:relative;width:min(17rem,58vw);height:auto;aspect-ratio:1;overflow:visible}
 #buka p{position:relative;font:clamp(1rem,4.4vw,2.1rem)/1.4 var(--j);text-align:center}#buka .kata{overflow:hidden;vertical-align:top}
+@font-face{font-family:"New Rocker";font-display:swap;src:url("https://cdn.jsdelivr.net/npm/@fontsource/new-rocker@5/files/new-rocker-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Russo One";font-display:swap;src:url("https://cdn.jsdelivr.net/npm/@fontsource/russo-one@5/files/russo-one-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/files/cormorant-garamond-latin-700-normal.woff2") format("woff2")}
 
 /* menu */
@@ -214,13 +218,8 @@ h1{font:400 clamp(1.85rem,4.7vw,4rem)/1.2 var(--j);color:var(--a);margin:.5rem 0
 .sisi{position:absolute;inset:0;overflow:hidden;border-radius:1.3rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(165deg,#12316f,#0a1a40 46%,#071028);border:1px solid rgb(140 190 255/.38);box-shadow:0 1.6rem 3.4rem rgb(0 0 0/.5),0 0 4.5rem color-mix(in srgb,var(--a) 26%,transparent)}
 .sisi::before{content:"";position:absolute;z-index:3;left:50%;top:.75rem;width:3.4rem;height:.62rem;margin-left:-1.7rem;border-radius:9px;background:#02050d;box-shadow:inset 0 1px 2px #000,0 1px 0 rgb(255 255 255/.2)}
 .sisi::after{content:"";position:absolute;z-index:4;inset:-20%;background:linear-gradient(105deg,transparent 40%,rgb(255 255 255/.17) 49%,rgb(255 255 255/.05) 55%,transparent 62%);transform:translateX(var(--kilau,-30%));pointer-events:none}
-.sisi.depan-id{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.kepala-id{display:flex;align-items:center;gap:.7rem;padding:1.85rem 1.1rem .7rem;font:.66rem/1.4 var(--j);color:#cfe4ff}.kepala-id svg{width:2.3rem;height:2.3rem;flex:none}
-.foto-id{position:relative;overflow:hidden;margin-inline:.8rem;border-radius:.8rem;background:radial-gradient(circle at 54% 40%,#7cc4ff 0,#3f86f0 30%,#1d4fb8 58%,#0b2a6b 100%);display:grid;place-items:center}
-.foto-id img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none}.foto-id>svg{width:70%}
-.kaki-id{padding:.85rem 1.1rem 1.05rem}.kaki-id strong{display:block;font:400 .92rem/1.45 var(--j);color:#fff}.kaki-id span{display:block;margin-top:.25rem;font-size:.86rem;color:#a9c8f5}
-.sisi.belakang-id{transform:rotateY(180deg);display:grid;place-content:center;justify-items:center;text-align:center;gap:1rem;padding:2rem 1.2rem}
-.belakang-id svg{width:11rem;height:11rem;filter:drop-shadow(0 0 1.6rem rgb(90 169 255/.55))}.belakang-id strong{font:400 .88rem/1.6 var(--j)}.belakang-id span{color:#a9c8f5;font-size:.9rem}
+.sisi>svg{position:absolute;inset:0;width:100%;height:100%;filter:none}.sisi .nm{font-family:"New Rocker",serif}.sisi .tb{font-family:"Russo One","Arial Black",sans-serif}.sisi .kd{font-family:ui-monospace,Consolas,monospace}.sisi .mc{font-family:var(--j)}
+.sisi.belakang-id{transform:rotateY(180deg)}
 .petunjuk{position:absolute;left:0;right:0;top:calc(100% + 2rem);text-align:center;font-size:.9rem;color:var(--redup)}.petunjuk.sudah{visibility:hidden}
 .label-depan{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;max-width:36rem}
 .lencana{display:flex;align-items:center;gap:.55rem;padding:.55rem .9rem;border-radius:.7rem;background:rgb(4 10 20/.7);border:1px solid var(--garis);font:.7rem/1.3 var(--j);white-space:nowrap}
@@ -350,7 +349,6 @@ footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2
   .menu.buka li a{font-size:1.5rem;color:#fff}
   .depan,.tentang{grid-template-columns:minmax(0,1fr);gap:3.5rem}
   .potret{order:-1;width:14.5rem;margin-top:3.2rem;margin-bottom:2.4rem}.depan{padding-top:5rem}
-  .kepala-id{font-size:.55rem;padding:1.6rem .9rem .5rem}.kepala-id svg{width:1.9rem;height:1.9rem}.kaki-id{padding:.65rem .9rem .8rem}.kaki-id strong{font-size:.72rem}.kaki-id span{font-size:.76rem}.belakang-id svg{width:8.5rem;height:8.5rem}.belakang-id strong{font-size:.72rem}
   .lencana{font-size:.62rem;padding:.5rem .7rem}
   .tuts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .layanan{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -562,10 +560,36 @@ footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2
   const hurufNama = pecah($("h1"), DATA.nama);
   $(".penutup").append(...DATA.penutup.map(t => el("span", t)));
   if (DATA.cv) $(".aksi").append(tautan("Unduh CV", DATA.cv, "tombol garis"));
-  const fotoDepan = DATA.foto && gambar(DATA.foto, "Foto " + DATA.nama), lambangId = () => html('<svg viewBox="0 0 256 256" aria-hidden="true"><use href="#logo"/></svg>');
-  if (fotoDepan) { fotoDepan.loading = "eager"; fotoDepan.draggable = false; fotoDepan.onerror = () => fotoDepan.replaceWith(lambangId()); }
-  $(".depan-id").append(el("div", [lambangId(), DATA.peran[0]], "kepala-id"), el("div", [fotoDepan || lambangId()], "foto-id"), el("div", [el("strong", DATA.nama), el("span", DATA.peran.slice(1).join(" & "))], "kaki-id"));
-  $(".belakang-id").append(lambangId(), el("strong", DATA.nama), el("span", DATA.peran.join(", ")));
+  /* Kartu ID bergaya poster: satu SVG per sisi, ukuran 296 x 432 */
+  const K = DATA.kartu, aman = t => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const bintang = (x, y, r, w = "#fff") => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="${w}"/>`;
+  const garis = (x, y, n = 4, w = "#fff") => Array.from({ length: n }, (_, i) => `<path d="M${x + i * 6} ${y}l4-7" stroke="${w}" stroke-width="2.2"/>`).join("");
+  const dasarKartu = id => `<defs><linearGradient id="${id}L" x2=".35" y2="1"><stop stop-color="#123a9c"/><stop offset=".45" stop-color="#0a1d55"/><stop offset="1" stop-color="#040a1e"/></linearGradient>
+    <radialGradient id="${id}G"><stop stop-color="#4aa4ff"/><stop offset=".45" stop-color="#1c62e8" stop-opacity=".75"/><stop offset="1" stop-color="#0b2a8a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${id}B" x2="0" y2="1"><stop stop-color="#040a1e" stop-opacity="0"/><stop offset=".62" stop-color="#040a1e" stop-opacity=".86"/><stop offset=".9" stop-color="#040a1e"/></linearGradient>
+    <pattern id="${id}T" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.500" cy="3.500" r="1.150" fill="#8fd0ff"/></pattern><radialGradient id="${id}R"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="${id}M"><circle cx="150" cy="205" r="150" fill="url(#${id}R)"/></mask></defs>
+    <rect width="296" height="432" fill="url(#${id}L)"/>`;
+  const bingkaiKartu = `<g fill="none" stroke="#dcecff" stroke-opacity=".8" stroke-width="1.300"><path d="M12 92V46l10-10h64M210 36h64l10 10v46M284 330v66l-10 10h-60M82 406H22l-10-10v-66"/><path d="M16 100v26M280 296v26" stroke-width="3" stroke-dasharray="3 3"/></g>`;
+  const ikonKartu = ["perisai", "rute", "segmen", "wifi", "server"].map((n, i) => `<g transform="translate(250 ${175 + i * 26.8})"><rect width="24" height="24" rx="6" fill="#050d28" fill-opacity=".72" stroke="#dcecff" stroke-opacity=".75"/><path transform="translate(4.500 4.500) scale(.625)" d="${IKON[n] || IKON.kode}" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></g>`).join("");
+  $(".depan-id").append(html(`<svg viewBox="0 0 296 432" role="img" aria-label="Kartu ID ${aman(DATA.nama)}, ${aman(DATA.peran.join(", "))}">${dasarKartu("kd")}
+    <circle cx="150" cy="222" r="165" fill="url(#kdG)"/><rect width="296" height="432" fill="url(#kdT)" mask="url(#kdM)" opacity=".5"/>
+    <svg x="24" y="42" width="26" height="26" viewBox="0 0 256 256"><use href="#logo"/></svg><text class="tb" x="55" y="53.500" font-size="6.800" letter-spacing="1.100" fill="#fff">${aman(K.atas)} ${aman(K.nama)}</text><text class="tb" x="55" y="63" font-size="6.800" letter-spacing="1.100" fill="#8fd0ff">${aman(K.bawah)}</text>${garis(246, 62)}
+    <g transform="rotate(-5 148 110)"><text class="nm" x="148" y="149" text-anchor="middle" font-size="102" textLength="244" lengthAdjust="spacingAndGlyphs" fill="#fff">${aman(K.nama)}</text></g>
+    ${bintang(226, 172, 8)}${bintang(34, 166, 6, "#8fd0ff")}
+    <image href="${aman(K.foto)}" x="-3" y="118" width="345" height="431"/>
+    <rect x="-4" y="250" width="304" height="192" fill="url(#kdB)"/>
+    <g transform="translate(17 182) scale(.9)"><rect width="78" height="60" rx="6" fill="#050d28" fill-opacity=".78" stroke="#dcecff" stroke-opacity=".6"/><path d="M0 12h78" stroke="#dcecff" stroke-opacity=".35"/><circle cx="7" cy="6" r="1.700" fill="#ff6b5c"/><circle cx="13" cy="6" r="1.700" fill="#ffc93d"/><circle cx="19" cy="6" r="1.700" fill="#2fdca0"/>
+      <g class="kd" font-size="6.300" fill="#dcecff"><text x="7" y="23"><tspan fill="#5ab6ff">sidiq#</tspan> show status</text><text x="7" y="33">firewall</text><text x="7" y="42">routing</text><text x="7" y="51">wireless</text><g fill="#2fdca0"><text x="58" y="33">up</text><text x="58" y="42">up</text><text x="58" y="51">up</text></g></g></g>
+    ${ikonKartu}
+    <text class="tb" transform="translate(25 384) rotate(-90)" font-size="6" letter-spacing="1.100" fill="#b9d6ff">${aman(K.samping).toUpperCase()}</text>
+    <g transform="translate(148 0) skewX(-10) translate(62 0)"><text class="tb" y="342" text-anchor="middle" font-size="42" textLength="222" lengthAdjust="spacingAndGlyphs" fill="#fff">${aman(K.besar[0]).toUpperCase()}</text>
+      <text class="tb" y="372" x="5" text-anchor="middle" font-size="34" textLength="222" lengthAdjust="spacingAndGlyphs" fill="#1f6bff" fill-opacity=".35" stroke="#a9d8ff" stroke-width="1.100">${aman(K.besar[1]).toUpperCase()}</text></g>
+    <g transform="translate(148 392)"><rect x="-86" y="-9.500" width="172" height="19" rx="9.500" fill="#050d28" stroke="#dcecff" stroke-opacity=".85"/><text class="mc" y="2.700" x="-5" text-anchor="middle" font-size="7.300" fill="#fff">${aman(K.alamat)}</text><path d="M74 3l5-5m-4 0h4v4" fill="none" stroke="#8fd0ff" stroke-width="1.300"/></g>
+    ${garis(24, 399, 3, "#8fd0ff")}${bingkaiKartu}</svg>`));
+  $(".belakang-id").append(html(`<svg viewBox="0 0 296 432" aria-hidden="true">${dasarKartu("kb")}<circle cx="148" cy="190" r="165" fill="url(#kbG)" opacity=".8"/><rect width="296" height="432" fill="url(#kbT)" mask="url(#kbM)" opacity=".45"/>
+    <svg x="48" y="84" width="200" height="200" viewBox="0 0 256 256"><use href="#logo"/></svg>${bintang(250, 96, 9)}${bintang(44, 270, 7, "#8fd0ff")}
+    <text class="nm" x="148" y="330" text-anchor="middle" font-size="38" fill="#fff">${aman(K.atas)} ${aman(K.nama)}</text><text class="nm" x="148" y="358" text-anchor="middle" font-size="25" fill="#8fd0ff">${aman(K.bawah)}</text>
+    <text class="tb" x="148" y="384" text-anchor="middle" font-size="8" textLength="226" lengthAdjust="spacingAndGlyphs" fill="#dcecff">${aman(DATA.peran.join("  /  ")).toUpperCase()}</text>${garis(246, 62)}${bingkaiKartu}</svg>`));
   $(".label-depan").append(...DATA.labelFoto.map(k => { const l = el("div", [ikon(k.ikon), k.nama], "lencana"); l.style.setProperty("--c", k.warna); return l; }));
   const isi = (id, d) => { if (!d?.length) $(id).hidden = true; return d || []; };
 
